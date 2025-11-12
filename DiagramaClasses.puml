@@ -1,0 +1,67 @@
+@startuml
+skinparam class {
+    BackgroundColor White
+    BorderColor Black
+    ArrowColor Black
+}
+hide members
+show fields
+show methods
+
+
+class Membro {
+    - idMembro : int
+    - nome : String
+    - telefone : String
+    - email : String
+    - dataAdesao : Date
+    - status : String {ativo, inativo}
+    + notificarAtraso()
+}
+
+class Livro {
+    - isbn : String
+    - titulo : String
+    - autor : String
+    - anoPublicacao : int
+    - genero : String
+    - numCopias : int
+    + verificarDisponibilidade() : boolean
+    + registrarNovaCopia()
+}
+
+class Exemplar {
+    - idExemplar : int
+    - numeroCopia : int
+    - status : String {disponivel, emprestado, manutencao}
+}
+
+class Emprestimo {
+    - idEmprestimo : int
+    - dataEmprestimo : Date
+    - dataDevolucaoPrevista : Date
+    - dataDevolucaoReal : Date
+    - multa : Currency
+    + calcularMulta() : Currency
+    + registrarDevolucao(data)
+}
+
+class Avaliacao {
+    - idAvaliacao : int
+    - nota : int {1-5}
+    - comentario : String
+    - dataAvaliacao : Date
+}
+
+
+Membro "1" -- "0..*" Emprestimo : Realiza
+
+Emprestimo "1" -- "1" Exemplar : Se_Refere_a
+
+Livro "1" *-- "1..*" Exemplar : Possui
+
+Membro "1" -- "0..*" Avaliacao : Publica
+
+Livro "1" -- "0..*" Avaliacao : Avaliado
+
+@enduml

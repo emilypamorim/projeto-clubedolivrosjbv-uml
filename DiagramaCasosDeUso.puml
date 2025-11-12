@@ -1,0 +1,49 @@
+@startuml
+skinparam actorStyle hollow
+skinparam usecase {
+    BackgroundColor White
+    BorderColor Black
+    ArrowColor Black
+}
+
+left to right direction
+
+actor Membro
+actor "Administrador (Dona Cecília)" as Admin
+
+rectangle "Sistema do Clube do Livro SJBV" {
+    usecase "CDU01 - Consultar Acervo" as CDU01
+    usecase "CDU02 - Realizar Empréstimo" as CDU02
+    usecase "CDU03 - Registrar Devolução" as CDU03
+    usecase "CDU04 - Cadastrar Novo Livro" as CDU04
+    usecase "CDU05 - Cadastrar Novo Membro" as CDU05
+    usecase "CDU06 - Publicar Avaliação" as CDU06
+    usecase "CDU07 - Gerar Relatório de Populares" as CDU07
+
+    usecase "CDU2.1 - Reserva Prévia" as CDU21
+    usecase "CDU2.2 - Empréstimo Direto" as CDU22
+    CDU21 --|> CDU02
+    CDU22 --|> CDU02
+    
+    CDU06 <. CDU01 : <<extend>>
+    
+    CDU03 ..> CDU02 : <<include>>
+    CDU07 ..> CDU01 : <<include>>
+
+
+    Membro --> CDU01
+    Membro --> CDU02
+    Membro --> CDU06
+
+    Admin --> CDU02
+    Admin --> CDU03
+    Admin --> CDU04
+    Admin --> CDU05
+    Admin --> CDU07
+}
+
+note bottom of Admin
+Para resolver os problemas de controle.
+end note
+
+@enduml

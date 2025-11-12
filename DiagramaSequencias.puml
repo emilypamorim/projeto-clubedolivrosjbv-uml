@@ -1,0 +1,49 @@
+@startuml
+skinparam sequence {
+    LifeLineBorderColor black
+    ArrowColor black
+    ParticipantBorderColor black
+    ParticipantBackgroundColor #FFFFB3
+}
+
+actor "Administrador (Dona Cecília)" as Admin
+boundary "Tela Empréstimo" as Tela
+control "Gerenciador de Empréstimos" as Gerenciador
+database "Base de Dados" as DB
+
+autonumber
+
+activate Admin
+Admin -> Tela : 1: Iniciar Empréstimo
+deactivate Admin
+
+activate Tela
+Tela -> Admin : Solicitar ID do Membro e ISBN/ID do Exemplar
+Admin -> Tela : 2: Informar ID Membro e ID Exemplar
+
+Tela -> Gerenciador : 3: ValidarDados(idMembro, idExemplar)
+activate Gerenciador
+
+Gerenciador -> DB : 4: Consultar Membro e Status Exemplar
+activate DB
+DB --> Gerenciador : 5: Retornar (Membro Ativo? / Exemplar Disponível?)
+deactivate DB
+
+alt Exemplar Disponível e Membro Ativo
+    Gerenciador -> DB : 6: CriarEmprestimo(idMembro, idExemplar, dataPrevista)
+    activate DB
+    DB -> DB : Registrar Empréstimo
+    DB -> DB : Atualizar status do Exemplar para 'Emprestado'
+    deactivate DB
+    
+    DB --> Gerenciador : 7: Confirmação de Registro
+    Gerenciador --> Tela : 8: Empréstimo Registrado com Sucesso
+else Inconsistência Encontrada (Ex: Livro indisponível ou Membro inativo)
+    Gerenciador --> Tela : 8: Retornar Mensagem de Erro
+end
+
+deactivate Gerenciador
+Tela --> Admin : 9: Exibir Status/Confirmação
+deactivate Tela
+
+@enduml
